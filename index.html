@@ -21,10 +21,10 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:transparent;color:var(--body-text);font-family:var(--body);font-size:var(--s-md);line-height:1.6;
+body{background:transparent;color:var(--body-text);font-family:var(--body);font-size:var(--s-md);line-height:1.45;
   padding-block:0 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 p{margin:0}
-.wrap{max-width:680px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto}
 
 /* grain over everything; clicks pass straight through */
 body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.06;
@@ -79,7 +79,10 @@ main{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start;paddi
 .small{font-size:var(--s-sm);color:var(--muted)}
 h2{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px;color:var(--gold);text-wrap:balance}
 .panel{padding:0}
-.panel p+p{margin-top:12px}
+.panel p+p{margin-top:8px}
+.place p+p{margin-top:2px}
+.place p:has(a){margin-top:10px}
+.place p.small{margin-top:14px;line-height:1.4}
 .panel.lead p:first-child{font-family:var(--display);font-size:var(--s-lg);color:var(--text);line-height:1.4}
 .place b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.15;display:block;color:var(--gold-hi);margin-bottom:6px}
 a{color:var(--gold)}
