@@ -64,12 +64,15 @@ body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;o
 .unit span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* content */
-main{display:flex;flex-direction:column;gap:80px;padding-top:52px;padding-bottom:80px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start;padding-top:52px;padding-bottom:80px}
+.live .cta{align-items:flex-start;text-align:left}
+.live .btn{padding:14px 28px}
+@media (max-width:600px){main{grid-template-columns:1fr;gap:56px}.live{order:-1}}
 .cta{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .btn{display:inline-block;background:var(--gold-hi);color:#1a0a10;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:.04em;
   padding:15px 40px;border-radius:999px;transition:background .2s,transform .2s,box-shadow .2s}
 .btn::after{content:"\2192";display:inline-block;max-width:0;margin-left:0;opacity:0;overflow:hidden;vertical-align:bottom;transition:max-width .2s,margin-left .2s,opacity .2s}
-.btn:hover,.btn:focus-visible{background:#fff;transform:translateY(-3px) scale(1.06);box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.btn:hover,.btn:focus-visible{background:var(--gold);transform:translateY(-3px) scale(1.06);box-shadow:0 12px 26px rgba(0,0,0,.5)}
 .btn:hover::after,.btn:focus-visible::after{max-width:1.4em;margin-left:10px;opacity:1}
 .btn:active{transform:translateY(0) scale(.98);box-shadow:none;transition-duration:.05s}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold-hi);outline-offset:4px}
@@ -132,16 +135,6 @@ footer{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 
 
 <main>
   <section>
-    <h2>Live stream details</h2>
-    <div class="panel">
-      <p>Can&rsquo;t make it in person? Join us online &mdash; we&rsquo;ll be streaming the performance live on Twitch.</p>
-    </div>
-    <div class="cta" style="margin-top:20px">
-      <a class="btn" href="https://www.twitch.tv/chonkycatbelly" target="_blank" rel="noopener">View the live stream</a>
-    </div>
-  </section>
-
-  <section>
     <h2>Details</h2>
     <div class="panel place">
       <b>Bruce Wood Dance Gallery</b>
@@ -149,7 +142,17 @@ footer{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 
       <p>Thursday, December 10, and Friday, December 11</p>
       <p>Doors open at 7:00 pm &middot; Performance at 7:30 pm</p>
       <p><a href="https://www.google.com/maps/search/?api=1&amp;query=101+Howell+Street+Dallas+TX+75207" target="_blank" rel="noopener">Open in Maps</a></p>
-      <p class="small">Seating is very limited, so in-person attendance is reserved for the guests of dancers who were allotted tickets. We expect a full house with standing room only. Everyone else is warmly invited to watch the live stream.</p>
+      <p class="small">Seating is limited. In-person attendance is reserved for guests a dancer has explicitly requested to be present. We invite you to join us virtually via the live stream.</p>
+    </div>
+  </section>
+
+  <section class="live">
+    <h2>Live stream details</h2>
+    <div class="panel">
+      <p>Can&rsquo;t make it in person? Join us online &mdash; we&rsquo;ll be streaming the performance live on Twitch.</p>
+    </div>
+    <div class="cta" style="margin-top:20px">
+      <a class="btn" href="https://www.twitch.tv/chonkycatbelly" target="_blank" rel="noopener">Live stream</a>
     </div>
   </section>
 </main>
