@@ -47,10 +47,11 @@ body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;o
   background-size:100px 160px;background-position:center top}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .hero-text::before{content:"";position:absolute;inset:-26px -60px;z-index:-1;background:radial-gradient(ellipse at center,rgba(23,8,14,.82) 0%,rgba(23,8,14,.6) 45%,transparent 72%)}
-.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;width:100%;max-width:860px}
-.hero-art{height:360px;width:auto;display:block;justify-self:end;margin:-6px 0 -24px;pointer-events:none}
-.mid-art{display:none}
-@media (max-width:700px){.hero-art{display:none}.mid-art{display:block;height:210px;width:auto;justify-self:center;order:2;pointer-events:none}}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;width:100%;max-width:1040px}
+.hero-art{height:360px;width:auto;display:block;margin:-6px 0 -24px;pointer-events:none}
+.hero-art.l{justify-self:start}.hero-art.r{justify-self:end}
+.art-pair{display:none}
+@media (max-width:700px){.hero-art{display:none}.art-pair{display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}.art-pair img{height:210px;width:auto;pointer-events:none}}
 .hero-text{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .label{font-size:var(--s-sm);letter-spacing:.14em;text-transform:uppercase;color:var(--snow);font-weight:600;line-height:1.5}
 .hero h1{font-family:var(--display);font-weight:400;margin:0;line-height:1.05;color:var(--gold-hi);text-transform:uppercase;
@@ -126,13 +127,14 @@ footer{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 
     <i style="left:86%;animation-duration:10.5s;animation-delay:-5s"></i><i style="left:94%;animation-duration:8.5s;animation-delay:-10s"></i>
   </div>
   <div class="hero-inner">
+  <img class="hero-art l" src="nutcracker-snow-queen.webp" width="571" height="800" alt="Illustration of a ballerina in a pale blue tutu of frosted leaves and an icy crown, mid-arabesque">
   <div class="hero-text">
     <p class="label">Texas Ballet Theater&rsquo;s<br>Richardson Adult Ballet Presents</p>
     <h1>The Nutcracker</h1>
     <p class="dates">December 10 &amp; 11</p>
     <p class="dates">7:30 pm</p>
   </div>
-  <img class="hero-art" src="nutcracker-dancer.webp" width="533" height="800" alt="Illustration of a ballerina in a pink tutu and green bodice, leaping and holding a nutcracker, with a red ribbon trailing behind her">
+  <img class="hero-art r" src="nutcracker-dancer.webp" width="533" height="800" alt="Illustration of a ballerina in a pink tutu and green bodice, leaping and holding a nutcracker, with a red ribbon trailing behind her">
   </div>
 </header>
 
@@ -169,8 +171,6 @@ footer{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 
       <a class="btn" href="https://www.twitch.tv/chonkycatbelly" target="_blank" rel="noopener">Watch live</a>
     </div>
   </section>
-
-  <img class="mid-art" src="nutcracker-dancer.webp" width="533" height="800" loading="lazy" alt="Illustration of a ballerina in a pink tutu and green bodice, leaping and holding a nutcracker, with a red ribbon trailing behind her">
 </main>
 </div>
 
@@ -187,6 +187,11 @@ footer{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 
     <p class="foot-contact">300 North Coit Road, Suite 231, Richardson, TX 75080 &middot; <a href="tel:+12143778576">214.377.8576</a></p>
   </div>
 </footer>
+
+<div class="art-pair" aria-hidden="true">
+  <img src="nutcracker-snow-queen.webp" width="571" height="800" loading="lazy" alt="">
+  <img src="nutcracker-dancer.webp" width="533" height="800" loading="lazy" alt="">
+</div>
 
 <script>
 (function(){
